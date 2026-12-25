@@ -1,0 +1,12 @@
+{
+  "name": "unipocket",
+  "version": "1.0.0",
+  "description": "UniPocket: an Apple Wallet-inspired digital wallet for student life, with international student essentials.",
+  "private": true,
+  "scripts": {
+    "start": "npx --yes serve .",
+    "dev": "npx --yes serve ."
+  },
+  "keywords": ["student", "wallet", "international-students", "vanilla-js", "pwa-ready"],
+  "license": "UNLICENSED"
+}
