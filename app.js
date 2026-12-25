@@ -152,6 +152,22 @@
   // ---------- card rendering ----------
   const maskNum = (n) => { const digits = String(n || '').replace(/\D/g, ''); return digits.length >= 6 ? '•••• ' + digits.slice(-4) : String(n || ''); };
 
+  // ---------- QR codes and barcodes ----------
+  const codeKind = (c) => (c.code && c.code !== 'auto' ? c.code : ['library', 'transport', 'other'].includes(c.category) ? 'bar' : 'qr');
+  function codeSVG(c) {
+    const kind = codeKind(c); if (kind === 'none') return '';
+    const val = String(c.number || c.title || 'UniPocket').slice(0, 60);
+    try {
+      if (kind === 'qr' && window.qrcode) { const q = window.qrcode(0, 'M'); q.addData('UNIPOCKET:' + val); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+      if (kind === 'bar' && window.JsBarcode) {
+        const ns = 'http://www.w3.org/2000/svg'; const svg = document.createElementNS(ns, 'svg');
+        window.JsBarcode(svg, val.replace(/[^\x20-\x7e]/g, '?'), { format: 'CODE128', displayValue: false, margin: 0, height: 60, width: 2 });
+        svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('preserveAspectRatio', 'none'); return svg.outerHTML;
+      }
+    } catch (e) { /* fall through */ }
+    return '';
+  }
+
   function cardHTML(c, { preview = false } = {}) {
     const [c1, c2] = COLORS[c.color] || COLORS.indigo;
     const days = daysUntil(c.expires); const st = statusOf(days);
@@ -175,13 +191,9 @@
           </div>
         </div>
         <div class="face back" style="--c1:${c1};--c2:${c2}">
-          <dl class="details">
-            <div><dt>Holder</dt><dd>${esc(c.holder || '—')}</dd></div>
-            <div><dt>Expires</dt><dd>${c.expires ? esc(fmt(c.expires)) : 'No expiry'}</dd></div>
-            <div class="wide"><dt>Number / reference</dt><dd class="numline"><span class="numval">${esc(shownNum || '—')}</span>${canReveal && !preview ? `<button type="button" data-act="reveal" aria-label="${revealed ? 'Hide' : 'Show'} number">${icon(revealed ? 'eyeoff' : 'eye')}</button>` : ''}</dd></div>
-            <div class="wide"><dt>Issuer</dt><dd>${esc(c.issuer || '—')}</dd></div>
-            ${c.notes ? `<div class="wide"><dd class="note">${esc(c.notes)}</dd></div>` : ''}
-          </dl>
+          <div class="back-top"><b>${esc(c.title || 'Untitled')}</b><span>${esc(c.holder || '')}</span></div>
+          ${(() => { const svg = codeSVG(c); return svg ? `<div class="code ${codeKind(c)}">${svg}</div>` : '<div class="code none">No code on this card</div>'; })()}
+          <div class="numline"><span class="numval">${esc(shownNum || '—')}</span>${canReveal && !preview ? `<button type="button" data-act="reveal" aria-label="${revealed ? 'Hide' : 'Show'} number">${icon(revealed ? 'eyeoff' : 'eye')}</button>` : ''}</div>
           ${preview ? '<div class="actions"></div>' : `<div class="actions"><button type="button" data-act="edit">Edit</button><button type="button" class="danger" data-act="del">Delete</button></div>`}
         </div>
       </div></div>
@@ -399,7 +411,7 @@
     return {
       id: ui.editingId || 'preview', title: (f.get('title') || '').trim(), category: f.get('category'), issuer: (f.get('issuer') || '').trim(),
       holder: (f.get('holder') || '').trim(), number: (f.get('number') || '').trim(), expires: f.get('expires') || '', notes: (f.get('notes') || '').trim(),
-      color: f.get('color') || 'indigo', icon: f.get('icon') || 'card',
+      color: f.get('color') || 'indigo', icon: f.get('icon') || 'card', code: f.get('code') || 'auto',
     };
   }
   function renderPreview() {
@@ -411,12 +423,12 @@
   }
   function openDialog(id) {
     ui.editingId = id || null; ui.iconTouched = !!id;
-    const c = id ? state.cards.find((x) => x.id === id) : { title: '', category: 'other', issuer: '', holder: state.cards[0]?.holder || '', number: '', expires: '', notes: '', color: 'indigo', icon: 'card' };
+    const c = id ? state.cards.find((x) => x.id === id) : { title: '', category: 'other', issuer: '', holder: state.cards[0]?.holder || '', number: '', expires: '', notes: '', color: 'indigo', icon: 'card', code: 'auto' };
     $('#dlgTitle').textContent = id ? 'Edit card' : 'Add card';
     $('#saveBtn').textContent = id ? 'Save changes' : 'Add to wallet';
     form.reset();
     for (const k of ['title', 'issuer', 'holder', 'number', 'expires', 'notes']) form.elements[k].value = c[k] || '';
-    form.elements.category.value = c.category;
+    form.elements.category.value = c.category; form.elements.code.value = c.code || 'auto';
     form.querySelector(`input[name=color][value="${c.color}"]`).checked = true;
     form.querySelector(`input[name=icon][value="${c.icon}"]`).checked = true;
     ui.flipped.delete('preview');
@@ -582,6 +594,7 @@
 
   // ---------- boot ----------
   function refreshAll() { renderStats(); renderTimeline(); renderChips(); renderStack(); }
+  { const hr = new Date().getHours(); const g = $('#greet'); if (g) g.textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', ' + ((state.cards[0]?.holder || '').split(' ')[0] || 'student'); }
   buildPickers();
   refreshAll();
   renderEssentials();

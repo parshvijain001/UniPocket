@@ -401,3 +401,16 @@ legend { font-size: 0.74rem; font-weight: 700; color: var(--muted); padding: 0; 
 }
 
 .stack.has-sel { clip-path: inset(-40px -40px 0 -40px); }
+
+/* slim hero: wallet comes first */
+.hero.slim { grid-template-columns: 1fr; padding: 40px 20px 8px; }
+.hero.slim h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 4px 0 0; }
+.back { gap: 8px; }
+.back-top { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; }
+.back-top span { opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.code { position: relative; z-index: 1; background: #fff; border-radius: 12px; padding: 10px 14px; display: grid; place-items: center; flex: 1; min-height: 0; margin: 0 auto; width: 100%; max-width: 100%; }
+.code svg { height: 100%; max-height: 100%; width: auto; max-width: 100%; display: block; }
+.code.bar svg { width: 100%; }
+.code.qr { width: auto; aspect-ratio: 1; align-self: center; padding: 8px; }
+.code.none { background: rgba(255,255,255,.14); color: #fff; font-size: .85rem; }
+.back .numline { position: relative; z-index: 1; justify-content: center; font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: .06em; font-size: .85rem; }

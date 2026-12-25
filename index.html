@@ -34,8 +34,8 @@
         <span class="brand-name">UniPocket</span>
       </a>
       <nav class="nav-links" aria-label="Sections">
-        <a href="#upcoming">Coming up</a>
         <a href="#wallet">Wallet</a>
+        <a href="#upcoming">Coming up</a>
         <a href="#essentials">Essentials</a>
       </nav>
       <div class="nav-actions">
@@ -53,41 +53,14 @@
 
   <main id="top">
     <!-- HERO / DASHBOARD -->
-    <section class="hero">
+    <section class="hero slim">
       <div class="hero-copy">
-        <p class="eyebrow">Student wallet</p>
-        <h1>Your student life,<br><span class="grad">in one pocket.</span></h1>
-        <p class="lede">University ID, accommodation, library and travel cards, plus visa reminders, tenancy details and emergency contacts. Organised, colour-coded and never more than a tap away.</p>
-        <div class="hero-cta">
-          <a class="btn primary lg" href="#wallet">Open my wallet</a>
-          <a class="btn ghost lg" href="#essentials">International essentials</a>
-        </div>
-      </div>
-      <div class="fan" aria-hidden="true">
-        <div class="fan-card f1"></div>
-        <div class="fan-card f2"></div>
-        <div class="fan-card f3">
-          <span class="fan-chip"></span>
-          <span class="fan-line"></span>
-          <span class="fan-line short"></span>
-        </div>
+        <p class="eyebrow" id="greet">Student wallet</p>
+        <h1>Your student life, <span class="grad">in one pocket.</span></h1>
       </div>
     </section>
 
-    <section class="stats" id="stats" aria-label="Dashboard summary"></section>
-
-    <!-- UPCOMING -->
-    <section class="section" id="upcoming">
-      <div class="section-head">
-        <div>
-          <h2>Coming up</h2>
-          <p class="sub">Expiries, rent and tenancy dates pulled from your wallet and essentials.</p>
-        </div>
-      </div>
-      <div class="timeline" id="timeline"></div>
-    </section>
-
-    <!-- WALLET -->
+    <!-- WALLET (dashboard first) -->
     <section class="section" id="wallet">
       <div class="section-head">
         <div>
@@ -107,6 +80,19 @@
         </div>
         <aside class="detail" id="detail" aria-live="polite"></aside>
       </div>
+    </section>
+
+    <section class="stats" id="stats" aria-label="Dashboard summary"></section>
+
+    <!-- UPCOMING -->
+    <section class="section" id="upcoming">
+      <div class="section-head">
+        <div>
+          <h2>Coming up</h2>
+          <p class="sub">Expiries, rent and tenancy dates pulled from your wallet and essentials.</p>
+        </div>
+      </div>
+      <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- ESSENTIALS -->
@@ -158,6 +144,7 @@
           <label>Holder<input name="holder" maxlength="40" placeholder="Your name" autocomplete="off"></label>
           <label>Number / reference<input name="number" maxlength="40" placeholder="e.g. TP-77310482" autocomplete="off"></label>
           <label>Expiry date<input type="date" name="expires"></label>
+          <label>Code on card<select name="code"><option value="auto">Automatic</option><option value="qr">QR code</option><option value="bar">Barcode</option><option value="none">None</option></select></label>
           <label class="wide">Notes<textarea name="notes" rows="2" maxlength="140" placeholder="Anything worth remembering"></textarea></label>
           <fieldset class="wide"><legend>Colour</legend><div class="swatches" id="swatches"></div></fieldset>
           <fieldset class="wide"><legend>Icon</legend><div class="icon-pick" id="iconPick"></div></fieldset>
@@ -172,6 +159,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="vendor/qrcode.js"></script>
+  <script src="vendor/jsbarcode.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
