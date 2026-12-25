@@ -23,15 +23,4 @@ npx serve .
 # or
 python3 -m http.server 4173
 ```
-It is plain HTML, CSS and JavaScript: no build step.
-
-## Deploy to Vercel
-1. Push this folder to a GitHub repository.
-2. Go to https://vercel.com/new and **Import** the repository.
-3. Framework Preset: **Other**. Leave Build Command empty, Output Directory empty (or `.`).
-4. Click **Deploy**. `vercel.json` already adds clean URLs and security headers.
-
-CLI alternative: `npm i -g vercel`, then run `vercel` in this folder (and `vercel --prod` to publish).
-
-## Screenshots
-See [`screenshots/`](screenshots) and the walkthrough video in [`demo/`](demo).
+It is plain HTML, CSS and JavaScript: no build step. 
